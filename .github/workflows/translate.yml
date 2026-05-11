@@ -1,0 +1,49 @@
+name: Translate strings & deploy
+
+# When a PR merges to main and it touched strings.xml, fire Polylex:
+# extract the delta -> translate via Gemini -> deploy versioned bundles
+# to R2. The Calm Tide app picks up the new translations on next launch
+# without an APK update.
+#
+# This is the "merge a PR, every language ships" loop.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/src/main/res/values/strings.xml'
+  workflow_dispatch:
+    inputs:
+      target_locales:
+        description: 'Comma-separated target locales (default: hi,ja,fr,es,ar)'
+        required: false
+        default: 'hi,ja,fr,es,ar'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: polylex-translate
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Polylex extract → translate → deploy
+        uses: Polylex/polylex-action@v0.2
+        with:
+          platform: android
+          source_dir: app
+          target_locales: ${{ inputs.target_locales || 'hi,ja,fr,es,ar' }}
+          provider: gemini
+          cdn_base_url: https://pub-6b024abd7a6c48aab35899fc3644645a.r2.dev/calmtide
+          s3_bucket: polylex-demo
+          s3_region: auto
+          s3_endpoint: ${{ secrets.S3_ENDPOINT }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}

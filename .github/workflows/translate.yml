@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Polylex extract → translate → deploy
-        uses: Polylex/polylex-action@v0.2
+        uses: Polylex/polylex-action@v0
         with:
           platform: android
           source_dir: app

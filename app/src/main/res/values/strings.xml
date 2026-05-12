@@ -40,6 +40,10 @@
     <string name="streak_total_time">Total practice: %1$d hours, %2$d minutes</string>
     <string name="streak_encouragement">Keep going — momentum is the quiet superpower.</string>
 
+    <!-- Daily reminder -->
+    <string name="daily_reminder_title">Your daily reminder</string>
+    <string name="daily_reminder_body">Small steps every day lead to lasting change.</string>
+
     <!-- Primary CTA -->
     <string name="cta_start_trial">Start your free 7-day trial</string>
     <string name="cta_secondary_continue">Continue with the free plan</string>

@@ -1,4 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <string name="app_name" translatable="false">Calm Tide</string>
+
+    <!-- Home screen -->
+    <string name="home_greeting">Good evening</string>
+    <string name="home_subtitle">Take a deep breath. You deserve this moment of calm.</string>
+    <string name="home_intention_label">Today\'s intention</string>
+    <string name="home_intention_text">I release what I cannot control and embrace what is.</string>
+
+    <!-- Sessions -->
+    <string name="section_recommended">Recommended for you</string>
+
+    <string name="session_evening_title">Evening Wind-down</string>
+    <string name="session_evening_description">A gentle 12-minute meditation to release the day\'s tension before sleep.</string>
+    <string name="session_evening_duration">12 min</string>
+
+    <string name="session_breathing_title">Box Breathing</string>
+    <string name="session_breathing_description">A simple 5-minute technique to calm the nervous system in moments of stress.</string>
+    <string name="session_breathing_duration">5 min</string>
+
+    <string name="session_mountain_title">Mountain Stillness</string>
+    <string name="session_mountain_description">An 18-minute guided journey to find the unshakable steadiness within you.</string>
+    <string name="session_mountain_duration">18 min</string>
+
+    <string name="session_ocean_title">Ocean Waves</string>
+    <string name="session_ocean_description">Thirty minutes of natural wave sounds to anchor your focus during deep work or rest.</string>
+    <string name="session_ocean_duration">30 min</string>
+
+    <!-- Session detail -->
+    <string name="detail_begin_session">Begin session</string>
+    <string name="detail_about">About this session</string>
+    <string name="detail_duration_label">Duration</string>
+    <string name="detail_level_label">Level</string>
+    <string name="level_beginner">Beginner</string>
+    <string name="level_intermediate">Intermediate</string>
+    <string name="level_all">All levels</string>
+
+    <!-- Progress -->
+    <string name="section_your_journey">Your journey</string>
+    <string name="journey_sessions_completed">Sessions completed</string>
+    <string name="journey_minutes_meditated">Minutes meditated</string>
+    <string name="journey_current_streak">Current streak</string>
+    <string name="journey_streak_days">%1$d days</string>
+
+
 </resources>
